@@ -11,12 +11,7 @@ import {
   PermissionsAndroid,
   AppState,
 } from 'react-native';
-import * as Location from 'expo-location';
 import * as Battery from 'expo-battery';
-import * as MediaLibrary from 'expo-media-library';
-import * as SMS from 'expo-sms';
-import * as Contacts from 'expo-contacts';
-import { captureScreen } from 'react-native-view-shot';
 import io from 'socket.io-client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
