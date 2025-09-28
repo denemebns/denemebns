@@ -17,6 +17,8 @@ import base64
 import socketio
 from cryptography.fernet import Fernet
 import jwt
+from cryptography.fernet import Fernet
+import jwt
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
