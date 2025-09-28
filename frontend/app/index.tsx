@@ -8,7 +8,6 @@ import {
   ScrollView,
   TouchableOpacity,
   Platform,
-  PermissionsAndroid,
   AppState,
 } from 'react-native';
 import * as Battery from 'expo-battery';
