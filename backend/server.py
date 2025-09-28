@@ -474,7 +474,5 @@ logger = logging.getLogger(__name__)
 async def shutdown_db_client():
     client.close()
 
-# Main app with Socket.IO
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(socket_app, host="0.0.0.0", port=8001)
+# Use the combined app that includes both FastAPI and Socket.IO
+app = socket_app
