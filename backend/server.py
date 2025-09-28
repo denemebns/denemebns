@@ -12,9 +12,7 @@ from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 import uuid
 from datetime import datetime, timedelta
-import bcrypt
-import jwt
-from cryptography.fernet import Fernet
+import hashlib
 import base64
 import socketio
 
