@@ -23,42 +23,18 @@ interface EncryptedData {
   encrypted_data: string;
 }
 
-interface LocationData extends EncryptedData {
-  latitude: number;
-  longitude: number;
-  accuracy: number;
-}
-
 interface BatteryData extends EncryptedData {
   battery_level: number;
   is_charging: boolean;
 }
 
-interface SMSData extends EncryptedData {
-  sender: string;
-  received_time: string;
-  message_type: string;
-}
-
-interface CallData extends EncryptedData {
-  caller_number: string;
-  call_type: string;
-  call_duration: number;
-  call_time: string;
-}
-
 export default function ChildTrackingApp() {
   const [isTracking, setIsTracking] = useState(false);
   const [socket, setSocket] = useState<any>(null);
-  const [permissions, setPermissions] = useState({
-    location: false,
-    sms: false,
-    phone: false,
-    storage: false,
-    contacts: false,
-  });
   const [status, setStatus] = useState('Disconnected');
   const [lastUpdate, setLastUpdate] = useState('');
+  const [batteryLevel, setBatteryLevel] = useState(0);
+  const [isCharging, setIsCharging] = useState(false);
 
   // Simple encryption function (In production, use a proper encryption library)
   const encryptData = (data: string): string => {
