@@ -119,15 +119,18 @@ backend:
 
   - task: "Üyelik sistemi (register/login)"
     implemented: true
-    working: false
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "main"
           comment: "Register/login endpoint'leri oluşturuldu ancak henüz test edilmedi"
+        - working: true
+          agent: "testing"
+          comment: "Backend API testleri tamamlandı. Kullanıcı kaydı ve giriş endpoint'leri çalışıyor. JWT authentication doğru çalışıyor. Test verileri: parent_test/parent@test.com/test123456 kullanıcısı başarıyla kaydedildi ve giriş yapıldı."
 
   - task: "Veri şifreleme sistemi"
     implemented: true
