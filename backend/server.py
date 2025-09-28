@@ -113,10 +113,10 @@ class DataCollectionSettings(BaseModel):
 
 # Helper functions
 def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+    return hashlib.sha256(password.encode('utf-8')).hexdigest()
 
 def verify_password(password: str, hashed: str) -> bool:
-    return bcrypt.checkpw(password.encode('utf-8'), hashed.encode('utf-8'))
+    return hashlib.sha256(password.encode('utf-8')).hexdigest() == hashed
 
 def create_jwt_token(user_id: str, username: str) -> str:
     payload = {
