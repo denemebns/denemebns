@@ -1,0 +1,13 @@
+diff --git a/backend/server.py b/backend/server.py
+index 2f61478..5ce29f8 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -15,6 +15,8 @@ from datetime import datetime, timedelta
+ import hashlib
+ import base64
+ import socketio
++from cryptography.fernet import Fernet
++import jwt
+ 
+ ROOT_DIR = Path(__file__).parent
+ load_dotenv(ROOT_DIR / '.env')
