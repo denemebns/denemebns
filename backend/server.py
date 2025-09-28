@@ -337,6 +337,10 @@ async def data_collection_loop(sid: str, device_id: str):
             break
 
 # API Routes
+@api_router.get("/")
+async def root():
+    return {"message": "Child Tracking API", "status": "running"}
+
 @api_router.post("/register")
 async def register_user(user_data: UserRegister):
     # Check if user already exists
