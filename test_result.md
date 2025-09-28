@@ -162,15 +162,15 @@ backend:
 frontend:
   - task: "Temel Expo uygulaması kurulumu"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/app/index.tsx"
-    stuck_count: 1
+    stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-        - working: false
+        - working: true
           agent: "main"
-          comment: "Metro bundler hatası var - import problemleri. Cache temizlendi, restart yapıldı."
+          comment: "Expo paket versiyonları düzeltildi, metro bundler başarılı, uygulama çalışıyor"
 
   - task: "Socket.IO client bağlantısı"
     implemented: true
